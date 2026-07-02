@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediPrompt AI - Emergency First Aid Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="header-main">
+        <div class="header-title-block">
+          <div class="header-icon">+</div>
+          <h1>First<br>Aid<br>Guide</h1>
+        </div>
+        <div class="header-status">
+          <div class="status-badge-large">
+            <span class="status-dot"></span>
+            <span>Emergency<br>Ready</span>
+          </div>
+          <button id="callAmbulanceBtn" class="call-911-btn">📞 Call<br>911</button>
+        </div>
+      </div>
+      <div class="header-emergency-numbers">
+        <h4>Emergency Numbers</h4>
+        <div class="emergency-number">
+          <span class="label">Emergency</span>
+          <span class="number">911</span>
+        </div>
+        <div class="emergency-number">
+          <span class="label">Poison Control</span>
+          <span class="number">1-800-222-1222</span>
+        </div>
+        <div class="emergency-number">
+          <span class="label">Crisis Hotline</span>
+          <span class="number">988</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <section class="hero-panel">
+        <div class="hero-copy">
+          <p class="section-label">⚡ Immediate aid when seconds matter</p>
+          <h2>Real-time first aid guidance + nearest ER hospital routing</h2>
+          <p class="intro-copy">
+            Describe your emergency. MediPrompt AI delivers concise, safety-first instructions and locates nearby 24/7 emergency facilities with fast navigation.
+          </p>
+
+          <div class="hero-card-row">
+            <article class="mini-card">
+              <span class="mini-card-icon">🩺</span>
+              <div>
+                <strong>Verified guidance</strong>
+                <p>Clear steps for urgent care without medical confusion.</p>
+              </div>
+            </article>
+            <article class="mini-card">
+              <span class="mini-card-icon">📍</span>
+              <div>
+                <strong>Local routing</strong>
+                <p>Fast ER hospital search with GPS fallback support.</p>
+              </div>
+            </article>
+            <article class="mini-card">
+              <span class="mini-card-icon">⚡</span>
+              <div>
+                <strong>Emergency-first UX</strong>
+                <p>Large text, urgent actions, and calm direction for bystanders.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="severity-indicator-wrapper">
+          <div id="severityIndicator" class="severity-indicator">Ready for emergency input</div>
+        </div>
+
+        <div class="input-panel">
+          <label for="incidentInput">Describe the emergency (text or voice)</label>
+          <div class="textarea-wrapper">
+            <textarea id="incidentInput" rows="5" placeholder="Example: My child swallowed a button battery and is drooling heavily..."></textarea>
+            <button id="voiceButton" class="voice-btn" aria-label="Voice input" title="Click to record voice">🎤 Voice input</button>
+          </div>
+          
+          <label for="actionsInput" class="actions-label">First Responder Actions Taken (Optional)</label>
+          <div class="textarea-wrapper">
+            <textarea id="actionsInput" rows="2" placeholder="Example: Applied pressure to the cut, elevated the arm, kept them warm..."></textarea>
+          </div>
+
+          <button id="submitButton" class="primary submit-btn-after-input">Get first aid & hospital routing</button>
+
+          <div class="controls-row">
+            <button id="ambulanceBtn" class="emergency-btn">🚑 Call Ambulance</button>
+            <span id="statusBadge" class="status-badge">Ready</span>
+          </div>
+          <div class="hint-text">✓ GPS location preferred | 📍 Cell tower fallback available | 📱 Voice recognition supported</div>
+        </div>
+
+        <section class="emergency-contacts-panel">
+          <div class="panel-heading">
+            <h3>Emergency Contacts</h3>
+            <button id="emergencyContactBtn" class="secondary small">+ Add Contact</button>
+          </div>
+          <ul id="emergencyContactList" class="contact-list">
+            <li class="empty-state">No emergency contacts registered</li>
+          </ul>
+        </section>
+
+        <section class="response-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="section-label">🩹 Treatment</p>
+              <h3>Emergency Treatment Guidance</h3>
+            </div>
+          </div>
+          <div class="guide-summaries">
+            <article class="guide-callout safe">
+              <h4>Do First</h4>
+              <p>Keep airway clear, apply direct pressure for bleeding, and call emergency services immediately.</p>
+            </article>
+            <article class="guide-callout avoid">
+              <h4>Do NOT</h4>
+              <p>Avoid moving someone with suspected spine injury and do not give medications unless advised by a professional.</p>
+            </article>
+          </div>
+          <textarea id="treatmentText" class="first-aid-text" readonly>Enter a short emergency description and tap the button. Your treatment guidance will appear here instantly.</textarea>
+        </section>
+      </section>
+
+      <aside class="hospital-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="section-label">🏥 Emergency Routing</p>
+            <h3>Closest ER-capable hospitals</h3>
+          </div>
+          <div id="locationFallback" class="location-fallback">Location source: unknown</div>
+        </div>
+        <p class="hospital-summary">Top nearby facilities with verified emergency access and estimated travel time.</p>
+        <ul id="hospitalList" class="hospital-list">
+          <li class="empty-state">Waiting for incident details...</li>
+        </ul>
+      </aside>
+    </main>
+
+    <section class="examples-panel">
+      <div class="panel-heading">
+        <div>
+          <p class="section-label">📚 Emergency Examples</p>
+          <h3>Sample scenarios and India helplines</h3>
+        </div>
+      </div>
+
+      <div class="examples-grid">
+        <article class="example-card">
+          <h4>Women’s Safety</h4>
+          <p class="example-description">Someone is following me at night.</p>
+          <ul>
+            <li>Move to a well-lit, crowded place.</li>
+            <li>Avoid isolated routes and trust your instincts.</li>
+            <li>Share live location with a trusted contact.</li>
+            <li>Call a women's helpline if you feel unsafe.</li>
+            <li>If immediate danger exists, call the national emergency number.</li>
+          </ul>
+          <div class="example-meta">Helplines: <strong>181</strong>, <strong>112</strong></div>
+        </article>
+
+        <article class="example-card">
+          <h4>Snake Bite</h4>
+          <p class="example-description">A snake bit my leg.</p>
+          <ul>
+            <li>Keep the person calm and still.</li>
+            <li>Immobilize the affected limb.</li>
+            <li>Remove tight jewelry or clothing near the bite.</li>
+            <li>Do not cut the wound or suck out venom.</li>
+            <li>Get to the nearest hospital immediately.</li>
+          </ul>
+          <div class="example-meta">Helplines: <strong>108</strong>, <strong>112</strong></div>
+        </article>
+
+        <article class="example-card">
+          <h4>Burn Injury</h4>
+          <p class="example-description">I burned my hand with boiling water.</p>
+          <ul>
+            <li>Cool the burn under running water for about 20 minutes.</li>
+            <li>Remove rings or tight items if possible.</li>
+            <li>Cover with a clean, non-stick dressing.</li>
+            <li>Do not apply ice or toothpaste.</li>
+          </ul>
+          <div class="example-meta">Severity: Mild care at home, severe cases need hospital.</div>
+        </article>
+
+        <article class="example-card">
+          <h4>Poisoning</h4>
+          <p class="example-description">My child accidentally drank toilet cleaner.</p>
+          <ul>
+            <li>Do not induce vomiting unless instructed.</li>
+            <li>Rinse the mouth if appropriate.</li>
+            <li>Keep the product container for identification.</li>
+            <li>Seek emergency medical help immediately.</li>
+          </ul>
+          <div class="example-meta">Call: <strong>108</strong>, <strong>112</strong></div>
+        </article>
+      </div>
+
+      <div class="helpline-block">
+        <h4>India-Focused Helplines</h4>
+        <div class="helpline-grid">
+          <div class="helpline-card">
+            <strong>108</strong>
+            <p>Ambulance</p>
+          </div>
+          <div class="helpline-card">
+            <strong>112</strong>
+            <p>National emergency</p>
+          </div>
+          <div class="helpline-card">
+            <strong>181</strong>
+            <p>Women’s helpline</p>
+          </div>
+          <div class="helpline-card">
+            <strong>1098</strong>
+            <p>Child helpline</p>
+          </div>
+          <div class="helpline-card">
+            <strong>100</strong>
+            <p>Police assistance</p>
+          </div>
+          <div class="helpline-card">
+            <strong>101</strong>
+            <p>Fire emergency</p>
+          </div>
+        </div>
+
+        <div class="category-grid">
+          <div class="category-card">
+            <strong>Heart Attack</strong>
+            <p>CPR if trained, keep the person calm.</p>
+            <span>108 / 112</span>
+          </div>
+          <div class="category-card">
+            <strong>Stroke</strong>
+            <p>Recognize symptoms, seek urgent care.</p>
+            <span>108 / 112</span>
+          </div>
+          <div class="category-card">
+            <strong>Burn</strong>
+            <p>Cool under running water.</p>
+            <span>108 if severe</span>
+          </div>
+          <div class="category-card">
+            <strong>Fracture</strong>
+            <p>Immobilize the injured area.</p>
+            <span>108</span>
+          </div>
+          <div class="category-card">
+            <strong>Snake Bite</strong>
+            <p>Immobilize limb, avoid harmful practices.</p>
+            <span>108</span>
+          </div>
+          <div class="category-card">
+            <strong>Domestic Violence</strong>
+            <p>Seek a safe location.</p>
+            <span>181</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <p>
+        🔒 <strong>Privacy & Safety:</strong> MediPrompt AI provides guidance based on LLM analysis and offline medical knowledge. 
+        <strong>Always call emergency services (911 in US) for critical situations.</strong> 
+        Location data is used only for hospital routing and not stored. Emergency contacts are notified in critical situations.
+      </p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

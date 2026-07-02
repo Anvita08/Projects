@@ -1,0 +1,14 @@
+{
+  "name": "mediprompt-ai-backend",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "express": "^4.18.2",
+    "node-fetch": "^3.3.2",
+    "openai": "^4.9.0"
+  }
+}
